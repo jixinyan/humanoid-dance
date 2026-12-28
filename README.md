@@ -40,14 +40,14 @@ Robots are drawn as their contact capsules, because the makers' meshes are not i
 
 `python -m humanoid_dance.evaluate --robustness` plays every clip from start to end. Body error is the mean distance
 between each body part and the reference, measured relative to the pelvis. Drift is how far the pelvis is from its
-target when the dance ends.
+target when the dance ends. Measured with MuJoCo 4.2.
 
 | Robot | Joints | Mass | Clips finished | Body error | Final drift | Motors at limit |
 |---|---|---|---|---|---|---|
 | Unitree G1 | 29 | 34 kg | 6/6 | 1.8 cm | 2 cm | 0.05% |
 | Unitree H2 | 31 | 74 kg | 5/5 | 1.9 cm | 1 cm | 0.16% |
 | AgiBot A3 | 31 | 58 kg | 6/6 | 1.8 cm | 1 cm | 0.12% |
-| AgiBot X2 Ultra | 31 | 45 kg | 6/6 | 1.6 cm | 1 cm | 0.15% |
+| AgiBot X2 Ultra | 31 | 45 kg | 6/6 | 1.6 cm | 1 cm | 0.17% |
 | Booster T1 | 29 | 35 kg | 3/3 | 1.9 cm | 2 cm | 0.79% |
 
 | World | Clips finished | Body error |
