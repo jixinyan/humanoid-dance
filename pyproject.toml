@@ -19,8 +19,12 @@ dev = ["pytest>=8", "ruff>=0.6"]
 [tool.setuptools]
 packages = ["humanoid_dance"]
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
 [tool.ruff]
 line-length = 120
+extend-exclude = ["supermimic_ws"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B"]
