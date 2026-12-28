@@ -1,0 +1,25 @@
+diff --git a/src/mjlab/asset_zoo/robots/unitree_g1/g1_constants.py b/src/mjlab/asset_zoo/robots/unitree_g1/g1_constants.py
+index 76aaef4..f02396c 100644
+--- a/src/mjlab/asset_zoo/robots/unitree_g1/g1_constants.py
++++ b/src/mjlab/asset_zoo/robots/unitree_g1/g1_constants.py
+@@ -1,5 +1,6 @@
+ """Unitree G1 constants."""
+ 
++import os
+ from pathlib import Path
+ 
+ import mujoco
+@@ -17,8 +18,11 @@ from mjlab.utils.spec_config import CollisionCfg
+ # MJCF and assets.
+ ##
+ 
+-G1_XML: Path = (
+-  MJLAB_SRC_PATH / "asset_zoo" / "robots" / "unitree_g1" / "xmls" / "g1.xml"
++G1_XML = Path(
++  os.environ.get(
++    "G1_XML",
++    MJLAB_SRC_PATH / "asset_zoo" / "robots" / "unitree_g1" / "xmls" / "g1.xml",
++  )
+ )
+ assert G1_XML.exists()
+ 

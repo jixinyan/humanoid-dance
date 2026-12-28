@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "humanoid-dance"
+version = "0.1.0"
+description = "From one dance video to five humanoid robots dancing in physics simulation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Jixin Yan" }]
+dependencies = ["mujoco>=3.3", "numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+video = ["imageio[ffmpeg]>=2.31"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools]
+packages = ["humanoid_dance"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E731", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"training/*.py" = ["I001"]

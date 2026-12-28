@@ -1,0 +1,281 @@
+{
+ "name": "agibot_x2",
+ "task": "X2Ultra",
+ "root": "pelvis",
+ "torso": "torso_link",
+ "tracked": [
+  "pelvis",
+  "left_hip_roll_link",
+  "left_knee_link",
+  "left_ankle_roll_link",
+  "right_hip_roll_link",
+  "right_knee_link",
+  "right_ankle_roll_link",
+  "torso_link",
+  "left_shoulder_roll_link",
+  "left_elbow_link",
+  "left_wrist_roll_link",
+  "right_shoulder_roll_link",
+  "right_elbow_link",
+  "right_wrist_roll_link",
+  "head_pitch_link"
+ ],
+ "joints": [
+  "left_hip_pitch_joint",
+  "left_hip_roll_joint",
+  "left_hip_yaw_joint",
+  "left_knee_joint",
+  "left_ankle_pitch_joint",
+  "left_ankle_roll_joint",
+  "right_hip_pitch_joint",
+  "right_hip_roll_joint",
+  "right_hip_yaw_joint",
+  "right_knee_joint",
+  "right_ankle_pitch_joint",
+  "right_ankle_roll_joint",
+  "waist_yaw_joint",
+  "waist_pitch_joint",
+  "waist_roll_joint",
+  "head_yaw_joint",
+  "head_pitch_joint",
+  "left_shoulder_pitch_joint",
+  "left_shoulder_roll_joint",
+  "left_shoulder_yaw_joint",
+  "left_elbow_joint",
+  "left_wrist_yaw_joint",
+  "left_wrist_pitch_joint",
+  "left_wrist_roll_joint",
+  "right_shoulder_pitch_joint",
+  "right_shoulder_roll_joint",
+  "right_shoulder_yaw_joint",
+  "right_elbow_joint",
+  "right_wrist_yaw_joint",
+  "right_wrist_pitch_joint",
+  "right_wrist_roll_joint"
+ ],
+ "gains": {
+  "left_hip_pitch_joint": {
+   "armature": 0.0251019,
+   "kp": 99.0984,
+   "kd": 6.3088,
+   "effort": 120.0,
+   "home": -0.312
+  },
+  "left_hip_roll_joint": {
+   "armature": 0.0251019,
+   "kp": 99.0984,
+   "kd": 6.3088,
+   "effort": 120.0,
+   "home": 0.0
+  },
+  "left_hip_yaw_joint": {
+   "armature": 0.0251019,
+   "kp": 99.0984,
+   "kd": 6.3088,
+   "effort": 120.0,
+   "home": 0.0
+  },
+  "left_knee_joint": {
+   "armature": 0.0251019,
+   "kp": 99.0984,
+   "kd": 6.3088,
+   "effort": 120.0,
+   "home": 0.669
+  },
+  "left_ankle_pitch_joint": {
+   "armature": 0.00360972,
+   "kp": 14.2506,
+   "kd": 0.907223,
+   "effort": 36.0,
+   "home": -0.363
+  },
+  "left_ankle_roll_joint": {
+   "armature": 0.00360972,
+   "kp": 14.2506,
+   "kd": 0.907223,
+   "effort": 24.0,
+   "home": 0.0
+  },
+  "right_hip_pitch_joint": {
+   "armature": 0.0251019,
+   "kp": 99.0984,
+   "kd": 6.3088,
+   "effort": 120.0,
+   "home": -0.312
+  },
+  "right_hip_roll_joint": {
+   "armature": 0.0251019,
+   "kp": 99.0984,
+   "kd": 6.3088,
+   "effort": 120.0,
+   "home": 0.0
+  },
+  "right_hip_yaw_joint": {
+   "armature": 0.0251019,
+   "kp": 99.0984,
+   "kd": 6.3088,
+   "effort": 120.0,
+   "home": 0.0
+  },
+  "right_knee_joint": {
+   "armature": 0.0251019,
+   "kp": 99.0984,
+   "kd": 6.3088,
+   "effort": 120.0,
+   "home": 0.669
+  },
+  "right_ankle_pitch_joint": {
+   "armature": 0.00360972,
+   "kp": 14.2506,
+   "kd": 0.907223,
+   "effort": 36.0,
+   "home": -0.363
+  },
+  "right_ankle_roll_joint": {
+   "armature": 0.00360972,
+   "kp": 14.2506,
+   "kd": 0.907223,
+   "effort": 24.0,
+   "home": 0.0
+  },
+  "waist_yaw_joint": {
+   "armature": 0.0101775,
+   "kp": 40.1792,
+   "kd": 2.55789,
+   "effort": 120.0,
+   "home": 0.0
+  },
+  "waist_pitch_joint": {
+   "armature": 0.00360972,
+   "kp": 14.2506,
+   "kd": 0.907223,
+   "effort": 36.0,
+   "home": 0.0
+  },
+  "waist_roll_joint": {
+   "armature": 0.00360972,
+   "kp": 14.2506,
+   "kd": 0.907223,
+   "effort": 36.0,
+   "home": 0.0
+  },
+  "head_yaw_joint": {
+   "armature": 0.00425,
+   "kp": 16.7783,
+   "kd": 1.06814,
+   "effort": 2.6,
+   "home": 0.0
+  },
+  "head_pitch_joint": {
+   "armature": 0.00425,
+   "kp": 16.7783,
+   "kd": 1.06814,
+   "effort": 0.6,
+   "home": 0.0
+  },
+  "left_shoulder_pitch_joint": {
+   "armature": 0.00360972,
+   "kp": 14.2506,
+   "kd": 0.907223,
+   "effort": 36.0,
+   "home": 0.2
+  },
+  "left_shoulder_roll_joint": {
+   "armature": 0.00360972,
+   "kp": 14.2506,
+   "kd": 0.907223,
+   "effort": 36.0,
+   "home": 0.2
+  },
+  "left_shoulder_yaw_joint": {
+   "armature": 0.00360972,
+   "kp": 14.2506,
+   "kd": 0.907223,
+   "effort": 24.0,
+   "home": 0.0
+  },
+  "left_elbow_joint": {
+   "armature": 0.00360972,
+   "kp": 14.2506,
+   "kd": 0.907223,
+   "effort": 24.0,
+   "home": -0.6
+  },
+  "left_wrist_yaw_joint": {
+   "armature": 0.00360972,
+   "kp": 14.2506,
+   "kd": 0.907223,
+   "effort": 24.0,
+   "home": 0.0
+  },
+  "left_wrist_pitch_joint": {
+   "armature": 0.00425,
+   "kp": 16.7783,
+   "kd": 1.06814,
+   "effort": 6.0,
+   "home": 0.0
+  },
+  "left_wrist_roll_joint": {
+   "armature": 0.00425,
+   "kp": 16.7783,
+   "kd": 1.06814,
+   "effort": 6.0,
+   "home": 0.0
+  },
+  "right_shoulder_pitch_joint": {
+   "armature": 0.00360972,
+   "kp": 14.2506,
+   "kd": 0.907223,
+   "effort": 36.0,
+   "home": 0.2
+  },
+  "right_shoulder_roll_joint": {
+   "armature": 0.00360972,
+   "kp": 14.2506,
+   "kd": 0.907223,
+   "effort": 36.0,
+   "home": -0.2
+  },
+  "right_shoulder_yaw_joint": {
+   "armature": 0.00360972,
+   "kp": 14.2506,
+   "kd": 0.907223,
+   "effort": 24.0,
+   "home": 0.0
+  },
+  "right_elbow_joint": {
+   "armature": 0.00360972,
+   "kp": 14.2506,
+   "kd": 0.907223,
+   "effort": 24.0,
+   "home": -0.6
+  },
+  "right_wrist_yaw_joint": {
+   "armature": 0.00360972,
+   "kp": 14.2506,
+   "kd": 0.907223,
+   "effort": 24.0,
+   "home": 0.0
+  },
+  "right_wrist_pitch_joint": {
+   "armature": 0.00425,
+   "kp": 16.7783,
+   "kd": 1.06814,
+   "effort": 6.0,
+   "home": 0.0
+  },
+  "right_wrist_roll_joint": {
+   "armature": 0.00425,
+   "kp": 16.7783,
+   "kd": 1.06814,
+   "effort": 6.0,
+   "home": 0.0
+  }
+ },
+ "height": 0.6457379196837444,
+ "feet": [
+  "left_ankle_roll_link",
+  "right_ankle_roll_link"
+ ],
+ "collision_links": "^(?!.*(imu|shell)).*(pelvis|torso_link|hip_yaw|knee_link|elbow|head_pitch|wrist_roll|hand_link)"
+}

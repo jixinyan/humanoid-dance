@@ -1,0 +1,107 @@
+diff --git a/src/supermimic/envs/world_model_env.py b/src/supermimic/envs/world_model_env.py
+index 8bf85bc..64eefd4 100644
+--- a/src/supermimic/envs/world_model_env.py
++++ b/src/supermimic/envs/world_model_env.py
+@@ -8,6 +8,7 @@ after ``reset()``.
+ from __future__ import annotations
+ 
+ import functools
++import os
+ from typing import TYPE_CHECKING
+ 
+ import torch
+@@ -56,6 +57,16 @@ class WorldModelEnv:
+       term.weight for term in rewards.values() if term.weight > 0.0
+     )
+ 
++    # Optional clearance barrier between the robot's own body parts (CLEARANCE_BARRIER=1).
++    self.clearance, self.barrier = None, 0.0
++    if os.environ.get("CLEARANCE_BARRIER", "0") == "1":
++      from supermimic.utils.clearance import Clearance
++
++      indexing = unwrapped.scene["robot"].indexing
++      self.clearance = Clearance(
++        unwrapped.sim.mj_model, indexing.body_ids, indexing.joint_q_adr, limits.device
++      )
++
+     # Reference-motion buffers.
+     motion_cmd = env.unwrapped.command_manager.get_term("motion")
+     self.motion = motion_cmd.motion
+@@ -106,6 +117,8 @@ class WorldModelEnv:
+       self.last_actions,
+     )
+     self.last_actions = actions
++    if self.clearance is not None:
++      self.barrier = self.clearance(self.joint_state.chunk(2, dim=-1)[0])
+ 
+     self._compute_commands()
+ 
+diff --git a/src/supermimic/learners/policy_learner.py b/src/supermimic/learners/policy_learner.py
+index 9b8c423..01c9c22 100644
+--- a/src/supermimic/learners/policy_learner.py
++++ b/src/supermimic/learners/policy_learner.py
+@@ -92,7 +92,8 @@ class BpttPolicyLearner:
+       next_obs, reward, term_prob = self.wm_env.step(actions)
+       step = {"critic": obs["critic"], "reward": reward, "done": term_prob}
+       rollout.append(TensorDict(step, batch_size=reward.shape).detach())
+-      ret = ret + cfg.gamma**t * survival * reward
++      # The barrier shapes the actor only; the critic learns the plain reward.
++      ret = ret + cfg.gamma**t * survival * (reward - self.wm_env.barrier)
+       aux_loss = aux_loss + getattr(self.actor, "auxiliary_loss", lambda: 0.0)()
+       if cfg.survival_masking:
+         survival = survival * (1 - term_prob)
+diff --git a/src/supermimic/tasks/__init__.py b/src/supermimic/tasks/__init__.py
+index 43576f4..13f5a70 100644
+--- a/src/supermimic/tasks/__init__.py
++++ b/src/supermimic/tasks/__init__.py
+@@ -2,6 +2,7 @@
+ 
+ from mjlab.tasks.registry import load_rl_cfg, register_mjlab_task
+ 
++from . import multi_robot  # noqa: F401  (registers the robots in $HUMANOID_ROBOTS)
+ from .env_cfgs import gencoord_env_cfg, maxcoord_env_cfg
+ 
+ # We reuse the RL config from the base tracking task
+diff --git a/src/supermimic/tasks/env_cfgs.py b/src/supermimic/tasks/env_cfgs.py
+index 78b45e9..db1080e 100644
+--- a/src/supermimic/tasks/env_cfgs.py
++++ b/src/supermimic/tasks/env_cfgs.py
+@@ -2,6 +2,8 @@
+ 
+ from __future__ import annotations
+ 
++import copy
++import os
+ from typing import cast
+ 
+ import mjlab.envs.mdp as mdp
+@@ -177,6 +179,14 @@ def gencoord_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+ 
+   cfg.terminations.pop("ee_body_pos", None)
+ 
++  # Narrower copies of position rewards, on top of the official ones.
++  # FINE_REWARDS="motion_global_root_pos:1.0:0.08,motion_body_pos:1.0:0.08" (name:weight:std)
++  for item in filter(None, os.environ.get("FINE_REWARDS", "").split(",")):
++    name, weight, std = item.split(":")
++    term = copy.deepcopy(cfg.rewards[name])
++    term.weight, term.params["std"] = float(weight), float(std)
++    cfg.rewards[name + "_fine"] = term
++
+   return cfg
+ 
+ 
+diff --git a/src/supermimic/utils/tracking_reward.py b/src/supermimic/utils/tracking_reward.py
+index 269e4ad..04a2e78 100644
+--- a/src/supermimic/utils/tracking_reward.py
++++ b/src/supermimic/utils/tracking_reward.py
+@@ -85,8 +85,8 @@ def tracking_reward(
+     ),
+   }
+   return dt * sum(
+-    term.weight * torch.exp(-errors[name] / term.params["std"] ** 2)
++    term.weight * torch.exp(-errors[name.removesuffix("_fine")] / term.params["std"] ** 2)
+     if "std" in term.params
+-    else term.weight * errors[name]
++    else term.weight * errors[name.removesuffix("_fine")]
+     for name, term in reward_terms.items()
+   )

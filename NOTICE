@@ -1,0 +1,20 @@
+humanoid-dance
+Copyright 2026 Jixin Yan
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+robots/*/robot.xml are reduced models (links, joints, inertias and fitted contact capsules, no meshes) derived from
+the makers' robot descriptions, which stay under their own licences:
+  unitree_g1, unitree_h2   Unitree Robotics, BSD-3-Clause          licenses/unitree-LICENSE.txt
+                           (the G1 contact model comes from mjlab, Apache-2.0)
+  agibot_a3, agibot_x2     AgiBot, Mulan PSL v2                    licenses/agibot-LICENSE.txt
+  booster_t1               Booster Robotics, BSD-3-Clause          licenses/booster-LICENSE.txt
+
+training/supermimic.patch and training/multi_robot.py modify and extend SuperMimic, and training/mjlab_research.patch
+modifies mjlab. Both are Apache-2.0:
+  SuperMimic   Copyright 2026 The SuperMimic Authors   https://github.com/HybridRobotics/supermimic
+  mjlab        https://github.com/HybridRobotics/mjlab_research (fork of https://github.com/mujocolab/mjlab)
+
+training/clearance.py implements equation 4 of MimicNow (arXiv 2612.39768); it contains no code from that project.
+
+motions/ and the released policies were estimated from, or trained on, a publicly posted dance video. The choreography
+belongs to its creator. The video, its characters and its music are not part of this repository.
